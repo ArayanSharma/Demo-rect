@@ -17,15 +17,19 @@ import Register from './pages/Register'
 
 // ✅ import admin dashboard
 import AdminDashboard from './pages/AdminDashboard'
+import Users from './admin/Users'
+import Product from './admin/Product'
+import AddProduct from './admin/Addproduct'
+import Order from './admin/Oders'
+import Setting from './admin/Setting'
+
 
 const App = () => {
   return (
-    <BrowserRouter>
-    
       
       <Routes>
        <Route path="/" element={<UserLayout />}>
-        <Route path='/' element={<Home />} />
+       
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="login" element={<Login />} />
@@ -35,14 +39,21 @@ const App = () => {
 
         {/* ✅ admin dashboard */}
 
-        <Route path="/admin" element={<AdminLayout />}>
+    <Route path="/admin" element={<AdminLayout />}>
   <Route path="dashboard" element={<AdminDashboard />} />
+  <Route path="users" element={<Users />} />
+  <Route path="products" element={<Product />} />
+  <Route path="addproduct" element={<AddProduct />} />
+  <Route path="orders" element={<Order />} />
+  <Route path="settings" element={<Setting />} />
 </Route>
+    
+
 
       </Routes>
 
       
-    </BrowserRouter>
+    
   )
 }
 

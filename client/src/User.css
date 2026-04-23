@@ -1,0 +1,41 @@
+/* Container */
+div {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+h1 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+thead {
+  background-color: #007bff;
+  color: white;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Row hover effect */
+tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Alternate row colors */
+tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
