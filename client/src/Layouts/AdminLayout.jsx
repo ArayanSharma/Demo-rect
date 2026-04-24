@@ -1,18 +1,17 @@
 import React from "react";
-import AdminSidebar from "../components/AdminSidebar";
 import { Outlet } from "react-router-dom";
-import "../index.css";
+import AdminSidebar from "../components/AdminSidebar";
 
 const AdminLayout = () => {
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <AdminSidebar />
+    <div>
+      <h1>Admin Panel</h1>
 
-      <div className="admin-content" style={{ flex: 1, padding: "20px" }}>
-        <Outlet />
-      </div>
+      {/* 👇 THIS IS REQUIRED */}
+      <Outlet />  
+      <AdminSidebar />
     </div>
   );
 };
 
-export default AdminLayout;
+export default AdminLayout; 

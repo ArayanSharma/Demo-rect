@@ -1,30 +1,48 @@
-import React from 'react'
-import { useState } from 'react'
+import React, { useState } from "react";
 
 const Register = () => {
-    const [registerInfo, setRegisterInfo] = useState({
-        username:"",
-        email:"",
-        password:""
-    })
-    const handleChange = (e) => {
-        setRegisterInfo({
-            ...registerInfo,
-            [e.target.name]: e.target.value
-        })
+  const [registerInfo, setRegisterInfo] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setRegisterInfo({
+      ...registerInfo,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(registerInfo),
+      });
+
+      const data = await res.json();
+
+      console.log(data);
+
+      // reset form
+      setRegisterInfo({ username: "", email: "", password: "" });
+
+    } catch (error) {
+      console.error("Error:", error);
     }
-    const handleSubmit = (e) => {
-        e.preventDefault()
-        alert(JSON.stringify(registerInfo))
-        setRegisterInfo({ username: "", email: "", password: "" })
-    }   
+  };
+
   return (
     <div>
       <h1>Register</h1>
+
       <form onSubmit={handleSubmit}>
-        <label>
-          Username:
-        </label>
         <input
           type="text"
           name="username"
@@ -32,6 +50,7 @@ const Register = () => {
           value={registerInfo.username}
           onChange={handleChange}
         />
+
         <input
           type="email"
           name="email"
@@ -39,6 +58,7 @@ const Register = () => {
           value={registerInfo.email}
           onChange={handleChange}
         />
+
         <input
           type="password"
           name="password"
@@ -46,10 +66,11 @@ const Register = () => {
           value={registerInfo.password}
           onChange={handleChange}
         />
+
         <button type="submit">Register</button>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default Register
+export default Register;

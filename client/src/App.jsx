@@ -16,7 +16,8 @@ import Footer from './components/Footer'
 import Register from './pages/Register'
 
 // ✅ import admin dashboard
-import AdminDashboard from './pages/AdminDashboard'
+import AdminDashboard from './admin/AdminDashboard'
+import Dashboard from './admin/Dashboard'
 import Users from './admin/Users'
 import Product from './admin/Product'
 import AddProduct from './admin/Addproduct'
@@ -29,6 +30,7 @@ const App = () => {
       
       <Routes>
        <Route path="/" element={<UserLayout />}>
+        <Route index element={<Home />} />
        
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
@@ -40,7 +42,9 @@ const App = () => {
         {/* ✅ admin dashboard */}
 
     <Route path="/admin" element={<AdminLayout />}>
-  <Route path="dashboard" element={<AdminDashboard />} />
+     <Route index element={<Dashboard />} />
+
+  <Route path="dashboard" element={<Dashboard />} />
   <Route path="users" element={<Users />} />
   <Route path="products" element={<Product />} />
   <Route path="addproduct" element={<AddProduct />} />

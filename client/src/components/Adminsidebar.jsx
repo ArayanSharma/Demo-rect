@@ -8,7 +8,7 @@ const AdminSidebar = () => {
       <h2 className="logo">Admin Panel</h2>
 
       <ul>
-        <li><Link to="/admin">Dashboard</Link></li>
+        <li><Link to="/admin/dashboard">Dashboard</Link></li>
         <li><Link to="/admin/users">Users</Link></li>
         <li><Link to="/admin/products">Products</Link></li>
         <li><Link to="/admin/orders">Orders</Link></li>
