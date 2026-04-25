@@ -28,3 +28,24 @@ export const registerUser = async (req, res) => {
 
 
 
+export const poducts= async (req,res)=>{
+    try{
+        const {name ,description,price,imageUrl,category}=req.body;
+
+        const product = await Product.create({
+            name,
+            description,
+            price,
+            imageUrl,
+            category
+        });
+
+        res.status(201).json({
+            message: "Product created successfully",
+            product
+        });
+    } catch(error) {
+        res.status(500).json({ message: "Server error" });
+    }
+};
+

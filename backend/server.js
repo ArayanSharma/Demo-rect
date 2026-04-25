@@ -21,6 +21,7 @@ connectDB();
 
 app.use("/",HomeRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/product",authRoutes);
 
 
 
